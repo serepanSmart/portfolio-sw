@@ -1,57 +1,57 @@
 // ─── Personal Info ──────────────────────────
 
 export type PersonalInfo = {
-  readonly name: string;
-  readonly title: string;
-  readonly subtitle: string;
-  readonly tagline: string;
+  readonly avatar: string;
   readonly description: string;
   readonly location: string;
-  readonly avatar: string;
+  readonly name: string;
+  readonly subtitle: string;
+  readonly tagline: string;
+  readonly title: string;
 };
 
 // ─── Contact ────────────────────────────────
 
 export type ContactInfo = {
-  readonly phone: string;
   readonly email: string;
+  readonly phone: string;
   readonly skype: string;
-  readonly viber: string;
   readonly telegram: string;
+  readonly viber: string;
   readonly whatsapp: string;
 };
 
 export type SocialLink = {
+  readonly icon: string;
   readonly id: string;
   readonly label: string;
   readonly url: string;
-  readonly icon: string;
 };
 
 // ─── Skills ─────────────────────────────────
 
 export type Skill = {
-  readonly name: string;
   readonly level: number;
+  readonly name: string;
 };
 
 export type SkillCategory = {
-  readonly id: string;
-  readonly title: string;
   readonly icon: string;
+  readonly id: string;
   readonly skills: readonly Skill[];
+  readonly title: string;
 };
 
 // ─── Experience ─────────────────────────────
 
 export type ExperienceEntry = {
-  readonly id: string;
-  readonly company: string;
-  readonly role: string;
-  readonly period: string;
-  readonly location: string;
-  readonly description: string;
   readonly achievements: readonly string[];
+  readonly company: string;
+  readonly description: string;
+  readonly id: string;
+  readonly location: string;
+  readonly period: string;
+  readonly role: string;
   readonly tech: readonly string[];
   readonly client?: string;
   readonly url?: string;
@@ -73,21 +73,21 @@ export type PortfolioFilter = {
 };
 
 export type PortfolioItem = {
-  readonly id: string;
-  readonly title: string;
   readonly description: string;
-  readonly url: string;
-  readonly tags: readonly string[];
   readonly filter: string;
+  readonly id: string;
   readonly image: string;
+  readonly tags: readonly string[];
+  readonly title: string;
+  readonly url: string;
 };
 
 // ─── Certifications ─────────────────────────
 
 export type Certification = {
   readonly id: string;
-  readonly name: string;
   readonly issuer: string;
+  readonly name: string;
 };
 
 // ─── Stats ──────────────────────────────────
@@ -95,49 +95,49 @@ export type Certification = {
 export type Stat = {
   readonly id: string;
   readonly label: string;
-  readonly value: number;
   readonly suffix: string;
+  readonly value: number;
 };
 
 // ─── Soft Skills ────────────────────────────
 
 export type SoftSkill = {
+  readonly icon: string;
   readonly id: string;
   readonly label: string;
-  readonly icon: string;
 };
 
 // ─── Languages ──────────────────────────────
 
 export type Language = {
   readonly id: string;
-  readonly name: string;
   readonly level: string;
+  readonly name: string;
 };
 
 // ─── Testimonials ───────────────────────────
 
 export type Testimonial = {
+  readonly avatar: string;
+  readonly company: string;
   readonly id: string;
   readonly name: string;
-  readonly company: string;
   readonly role: string;
   readonly text: string;
-  readonly avatar: string;
 };
 
 // ─── Star Wars Quotes ───────────────────────
 
 export type SWQuote = {
-  readonly text: string;
   readonly author: string;
+  readonly text: string;
 };
 
 // ─── Section Titles ─────────────────────────
 
 export type SectionTitle = {
-  readonly title: string;
   readonly subtitle: string;
+  readonly title: string;
 };
 
 export type SectionTitles = {

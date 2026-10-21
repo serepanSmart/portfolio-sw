@@ -108,7 +108,10 @@ export const Header = (): React.JSX.Element => {
   const { activeSection } = useScrollSpy({ offset: 80 });
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string): void => {
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ): void => {
     e.preventDefault();
     const element = document.getElementById(sectionId);
 
@@ -135,7 +138,7 @@ export const Header = (): React.JSX.Element => {
             {PERSONAL_INFO.name
               .toLowerCase()
               .split(' ')
-              .map((n) => n[0])
+              .map((n) => n[0] ?? '')
               .join('')}
           </span>
         </a>

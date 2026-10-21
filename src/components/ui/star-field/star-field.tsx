@@ -39,7 +39,7 @@ const createStars = (width: number, height: number): Star[] =>
 export const StarField = (): React.JSX.Element => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const starsRef = useRef<Star[]>([]);
-  const animationRef = useRef<number>(0);
+  const animationRef = useRef<number | null>(null);
   const { isDark } = useTheme();
 
   useEffect(() => {
@@ -154,7 +154,9 @@ export const StarField = (): React.JSX.Element => {
     window.addEventListener('resize', handleResize);
 
     return (): void => {
-      cancelAnimationFrame(animationRef.current);
+      if (animationRef.current !== null) {
+        cancelAnimationFrame(animationRef.current);
+      }
       window.removeEventListener('resize', handleResize);
     };
   }, [isDark]);

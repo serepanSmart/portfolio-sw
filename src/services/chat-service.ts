@@ -1,7 +1,7 @@
 import Groq from 'groq-sdk';
 
 const API_KEY = import.meta.env.VITE_GROQ_API_KEY ?? '';
-const CHAT_MODEL = 'llama-3.3-70b-versatile';
+const CHAT_MODEL = 'qwen/qwen3.8-27b';
 
 const SYSTEM_PROMPT = [
   'You are the Jedi Council Holocron, an ancient AI artifact with all knowledge about Serhii Vovna, a Senior Frontend Developer.',
@@ -110,7 +110,6 @@ const sendMessage = async (message: string): Promise<string> => {
       content: aiResponse,
     });
 
-    // Keep history manageable (last 20 messages)
     if (conversationHistory.length > 20) {
       conversationHistory = conversationHistory.slice(-20);
     }
@@ -120,7 +119,6 @@ const sendMessage = async (message: string): Promise<string> => {
     const errorMessage =
       error instanceof Error ? error.message : 'Unknown error';
 
-    // eslint-disable-next-line no-console
     console.error('Holocron error:', errorMessage);
 
     // Remove failed user message from history

@@ -52,7 +52,7 @@ const isValidEmail = (v: string): boolean =>
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
 const isFormInput = (
-  el: Element | RadioNodeList | null,
+  el: Element | RadioNodeList | null
 ): el is HTMLInputElement | HTMLTextAreaElement =>
   el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement;
 
@@ -77,9 +77,11 @@ const FormField = ({
   const { id, label, placeholder, rows, type } = config;
   const showError = isTouched && Boolean(error);
   const baseClass = rows ? styles.textarea : styles.input;
-  const inputClass = showError ? `${baseClass} ${styles.inputError}` : baseClass;
+  const inputClass = showError
+    ? `${baseClass} ${styles.inputError}`
+    : baseClass;
   const handleBlur = (
-    e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>,
+    e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>
   ): void => {
     onBlur(id, e.target.value);
   };
@@ -126,7 +128,9 @@ export const Contact = (): React.JSX.Element => {
   const [errors, setErrors] = useState<FormErrors>(INITIAL_ERRORS);
   const [touched, setTouched] = useState<FormTouched>({});
 
-  const hasErrors = Object.values(errors).some(Boolean);
+  const hasErrors = FORM_FIELDS.some(
+    ({ id }) => Boolean(errors[id]) && Boolean(touched[id])
+  );
 
   const handleBlur = (key: FieldKey, value: string): void => {
     setTouched((prev) => ({ ...prev, [key]: true }));

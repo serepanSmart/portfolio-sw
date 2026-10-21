@@ -37,9 +37,11 @@ export function useScrollSpy(
       if (visibleEntries.length > 0) {
         const topEntry = visibleEntries[0];
         const sectionId = topEntry.target.getAttribute('id');
+        const isNavItemId = (v: string): v is NavItemId =>
+          NAV_ITEMS.some((item) => item.id === v);
 
-        if (sectionId) {
-          setActiveSection(sectionId as NavItemId);
+        if (sectionId && isNavItemId(sectionId)) {
+          setActiveSection(sectionId);
         }
       }
     },

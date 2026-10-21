@@ -63,16 +63,21 @@ export const Chat = (): React.JSX.Element => {
     setInput('');
     setIsTyping(true);
 
-    void chatService.sendMessage(trimmed).then((response: string): void => {
-      const aiMessage: ChatMessage = {
-        id: `ai-${Date.now()}`,
-        role: 'assistant',
-        content: response,
-      };
+    void chatService
+      .sendMessage(trimmed)
+      .then((response: string): void => {
+        const aiMessage: ChatMessage = {
+          id: `ai-${Date.now()}`,
+          role: 'assistant',
+          content: response,
+        };
 
-      setMessages((prev) => [...prev, aiMessage]);
-      setIsTyping(false);
-    });
+        setMessages((prev) => [...prev, aiMessage]);
+        setIsTyping(false);
+      })
+      .catch((): void => {
+        setIsTyping(false);
+      });
   };
 
   return (

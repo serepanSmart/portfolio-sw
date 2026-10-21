@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "node",
+      "args": [
+        "/Users/Serhii_Vovna/.nvm/versions/node/v24.9.0/lib/node_modules/@playwright/mcp/cli.js"
+      ]
+    }
+  }
+}

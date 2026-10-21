@@ -33,11 +33,10 @@ export function useRandomQuote(): UseRandomQuoteReturn {
     setIndex((prev) => getRandomIndex(prev));
   };
 
+  const quote = SW_QUOTES[index];
+
   return {
-    quote: {
-      text: SW_QUOTES[index].text,
-      author: SW_QUOTES[index].author,
-    },
+    quote: { author: quote.author, text: quote.text },
     nextQuote,
   };
 }
