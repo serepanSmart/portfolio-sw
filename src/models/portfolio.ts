@@ -1,5 +1,3 @@
-// ─── Personal Info ──────────────────────────
-
 export type PersonalInfo = {
   readonly avatar: string;
   readonly description: string;
@@ -9,8 +7,6 @@ export type PersonalInfo = {
   readonly tagline: string;
   readonly title: string;
 };
-
-// ─── Contact ────────────────────────────────
 
 export type ContactInfo = {
   readonly email: string;
@@ -28,8 +24,6 @@ export type SocialLink = {
   readonly url: string;
 };
 
-// ─── Skills ─────────────────────────────────
-
 export type Skill = {
   readonly level: number;
   readonly name: string;
@@ -41,8 +35,6 @@ export type SkillCategory = {
   readonly skills: readonly Skill[];
   readonly title: string;
 };
-
-// ─── Experience ─────────────────────────────
 
 export type ExperienceEntry = {
   readonly achievements: readonly string[];
@@ -57,15 +49,11 @@ export type ExperienceEntry = {
   readonly url?: string;
 };
 
-// ─── Clients ────────────────────────────────
-
 export type Client = {
   readonly id: string;
   readonly name: string;
   readonly url: string;
 };
-
-// ─── Portfolio ──────────────────────────────
 
 export type PortfolioFilter = {
   readonly id: string;
@@ -82,15 +70,11 @@ export type PortfolioItem = {
   readonly url: string;
 };
 
-// ─── Certifications ─────────────────────────
-
 export type Certification = {
   readonly id: string;
   readonly issuer: string;
   readonly name: string;
 };
-
-// ─── Stats ──────────────────────────────────
 
 export type Stat = {
   readonly id: string;
@@ -99,23 +83,17 @@ export type Stat = {
   readonly value: number;
 };
 
-// ─── Soft Skills ────────────────────────────
-
 export type SoftSkill = {
   readonly icon: string;
   readonly id: string;
   readonly label: string;
 };
 
-// ─── Languages ──────────────────────────────
-
 export type Language = {
   readonly id: string;
   readonly level: string;
   readonly name: string;
 };
-
-// ─── Testimonials ───────────────────────────
 
 export type Testimonial = {
   readonly avatar: string;
@@ -126,14 +104,10 @@ export type Testimonial = {
   readonly text: string;
 };
 
-// ─── Star Wars Quotes ───────────────────────
-
 export type SWQuote = {
   readonly author: string;
   readonly text: string;
 };
-
-// ─── Section Titles ─────────────────────────
 
 export type SectionTitle = {
   readonly subtitle: string;

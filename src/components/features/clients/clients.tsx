@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { CLIENTS } from '@/data';
 import { Section } from '@/components/ui';
+import { cssVars } from '@/utils/css-vars';
 import styles from './clients.module.css';
 
 // "We are the Rebellion." — Jyn Erso
@@ -55,12 +56,10 @@ export const Clients = (): React.JSX.Element => {
               rel="noopener noreferrer"
               className={styles.card}
               title={client.name}
-              style={
-                {
-                  '--saber-color': color.blade,
-                  '--saber-glow': color.glow,
-                } as React.CSSProperties
-              }
+              style={cssVars({
+                '--saber-color': color.blade,
+                '--saber-glow': color.glow,
+              })}
             >
               <span className={`${styles.corner} ${styles.tl}`} />
               <span className={`${styles.corner} ${styles.tr}`} />

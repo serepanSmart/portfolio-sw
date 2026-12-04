@@ -1,5 +1,3 @@
-/* ─── Filters ────────────────────────────── */
-
 .filters {
   display: flex;
   justify-content: center;
@@ -37,15 +35,11 @@
   color: var(--color-text-inverse);
 }
 
-/* ─── Grid ───────────────────────────────── */
-
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: var(--space-6);
 }
-
-/* ─── Card ───────────────────────────────── */
 
 .card {
   display: flex;
@@ -63,16 +57,12 @@
   transform: translateY(-3px);
 }
 
-/* ─── Image / Placeholder Wrapper ────────── */
-
 .imageWrapper {
   position: relative;
   width: 100%;
   height: 220px;
   overflow: hidden;
 }
-
-/* ─── CSS Placeholder (Star Wars HUD) ──── */
 
 .placeholder {
   position: relative;
@@ -100,7 +90,7 @@
 }
 
 .placeholderTitle {
-  font-family: var(--font-heading);
+  font-family: var(--font-sw-ui);
   font-size: var(--text-lg);
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
@@ -111,8 +101,6 @@
   z-index: 1;
   position: relative;
 }
-
-/* ─── Decorative grid lines (HUD feel) ─── */
 
 .gridLines {
   position: absolute;
@@ -154,8 +142,6 @@
 .gridLineV:nth-child(4) {
   left: 66%;
 }
-
-/* ─── Corner brackets (targeting HUD) ──── */
 
 .corner {
   position: absolute;
@@ -232,8 +218,6 @@
   right: 0;
 }
 
-/* ─── Hover overlay ──────────────────────── */
-
 .imageOverlay {
   position: absolute;
   inset: 0;
@@ -250,14 +234,13 @@
 }
 
 .viewText {
-  font-family: var(--font-heading);
+  font-family: var(--font-sw-ui);
   font-size: var(--text-lg);
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
   color: var(--color-accent-primary);
 }
 
-/* Card hover animates the placeholder */
 .card:hover .placeholderInitials {
   opacity: 0.25;
   transition: opacity var(--duration-base) var(--ease-default);
@@ -269,8 +252,6 @@
   transition: opacity var(--duration-base) var(--ease-default);
 }
 
-/* ─── Info ───────────────────────────────── */
-
 .info {
   display: flex;
   flex-direction: column;
@@ -279,7 +260,7 @@
 }
 
 .title {
-  font-family: var(--font-heading);
+  font-family: var(--font-sw-ui);
   font-size: var(--text-lg);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
@@ -299,9 +280,7 @@
   margin-top: auto;
 }
 
-/* ─── Responsive ─────────────────────────── */
-
-@media (max-width: 768px) {
+@container column (max-width: 768px) {
   .grid {
     grid-template-columns: 1fr;
   }

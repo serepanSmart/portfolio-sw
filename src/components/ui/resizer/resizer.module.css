@@ -1,0 +1,40 @@
+.resizer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: var(--z-nav);
+  width: 14px;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.grip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 56px;
+  border-radius: 2px;
+  background: var(--sw-yellow);
+  opacity: 0.35;
+  transform: translate(-50%, -50%);
+  transition:
+    opacity var(--duration-fast) ease,
+    height var(--duration-base) ease;
+}
+
+.resizer:hover .grip,
+.resizer:focus-visible .grip {
+  height: 96px;
+  opacity: 0.9;
+}
+
+.resizer:focus-visible {
+  outline: none;
+}
+
+@media (max-width: 900px) {
+  .resizer {
+    display: none;
+  }
+}

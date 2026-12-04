@@ -12,7 +12,6 @@ export const Footer = (): React.JSX.Element => {
   return (
     <footer className={styles.footer}>
       <div className={styles.content}>
-        {/* Star Wars Quote */}
         <button
           type="button"
           className={styles.quoteBtn}
@@ -26,10 +25,8 @@ export const Footer = (): React.JSX.Element => {
           </blockquote>
         </button>
 
-        {/* Divider */}
         <div className={styles.divider} />
 
-        {/* Social Links */}
         <div className={styles.socials}>
           {SOCIAL_LINKS.map((link) => (
             <SocialIcon
@@ -41,13 +38,16 @@ export const Footer = (): React.JSX.Element => {
           ))}
         </div>
 
-        {/* Copyright */}
         <p className={styles.copyright}>
           ©{''}
           {PERSONAL_INFO.name}. All rights reserved.
         </p>
         <p className={styles.tagline}>
           Built with the Force, React & TypeScript.
+        </p>
+        <p className={styles.disclaimer}>
+          Fan tribute. Not affiliated with, or endorsed by, Lucasfilm Ltd. Star
+          Wars names and locations belong to their respective owners.
         </p>
       </div>
     </footer>

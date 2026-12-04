@@ -1,9 +1,33 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
-import path from "path";
+import fs from 'fs';
+import path from 'path';
+
+import react from '@vitejs/plugin-react';
+import { defineConfig, type Plugin } from 'vite';
+
+const gpuBenchmarksPlugin = (): Plugin => {
+  const src = path.resolve(
+    __dirname,
+    'node_modules/detect-gpu/dist/benchmarks'
+  );
+  const dest = path.resolve(__dirname, 'dist/gpu-benchmarks');
+
+  return {
+    name: 'gpu-benchmarks',
+    apply: 'build',
+    closeBundle() {
+      if (!fs.existsSync(src)) {
+        return;
+      }
+      fs.mkdirSync(dest, { recursive: true });
+      for (const file of fs.readdirSync(src)) {
+        fs.copyFileSync(path.join(src, file), path.join(dest, file));
+      }
+    },
+  };
+};
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), gpuBenchmarksPlugin()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

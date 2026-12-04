@@ -1,13 +1,17 @@
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 
 import { NAV_ITEMS, PERSONAL_INFO } from '@/data';
-import { useTheme, useScrollSpy } from '@/hooks';
+import { useTheme } from '@/hooks';
+import { goToSection } from '@/runtime/navigation';
+import { useSectionStore } from '@/stores';
+
+import type { NavItemId } from '@/models';
 
 import styles from './header.module.css';
 
 // "I have the high ground." — Obi-Wan Kenobi
 
-// ─── Lightsaber Icon (shown in dark mode → click to go light) ──
 const LightsaberIcon = (): React.JSX.Element => (
   <svg
     className={styles.themeIconSvg}
@@ -15,13 +19,10 @@ const LightsaberIcon = (): React.JSX.Element => (
     fill="none"
     aria-hidden="true"
   >
-    {/* Hilt */}
     <rect x="2" y="14" width="10" height="5" rx="1" fill="#808080" />
     <rect x="4" y="15" width="2" height="3" rx="0.5" fill="#606060" />
     <rect x="8" y="15" width="2" height="3" rx="0.5" fill="#606060" />
-    {/* Blade — blue lightsaber */}
     <rect x="12" y="15" width="18" height="3" rx="1.5" fill="#4FA4E0" />
-    {/* Glow */}
     <rect
       x="12"
       y="14"
@@ -43,7 +44,6 @@ const LightsaberIcon = (): React.JSX.Element => (
   </svg>
 );
 
-// ─── Death Star Icon (shown in light mode → click to go dark) ──
 const DeathStarIcon = (): React.JSX.Element => (
   <svg
     className={styles.themeIconSvg}
@@ -51,7 +51,6 @@ const DeathStarIcon = (): React.JSX.Element => (
     fill="none"
     aria-hidden="true"
   >
-    {/* Main sphere */}
     <circle
       cx="16"
       cy="16"
@@ -60,7 +59,6 @@ const DeathStarIcon = (): React.JSX.Element => (
       stroke="currentColor"
       strokeWidth="1.5"
     />
-    {/* Equator trench */}
     <ellipse
       cx="16"
       cy="16"
@@ -71,7 +69,6 @@ const DeathStarIcon = (): React.JSX.Element => (
       strokeWidth="0.75"
       opacity="0.5"
     />
-    {/* Superlaser dish */}
     <circle
       cx="12"
       cy="10"
@@ -81,7 +78,6 @@ const DeathStarIcon = (): React.JSX.Element => (
       strokeWidth="1"
     />
     <circle cx="12" cy="10" r="1.5" fill="currentColor" opacity="0.6" />
-    {/* Surface details */}
     <line
       x1="3"
       y1="20"
@@ -105,20 +101,15 @@ const DeathStarIcon = (): React.JSX.Element => (
 
 export const Header = (): React.JSX.Element => {
   const { isDark, toggleTheme } = useTheme();
-  const { activeSection } = useScrollSpy({ offset: 80 });
+  const activeSection = useSectionStore((s) => s.activeSection);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    sectionId: string
+    sectionId: NavItemId
   ): void => {
     e.preventDefault();
-    const element = document.getElementById(sectionId);
-
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-
+    goToSection(sectionId);
     setIsMobileMenuOpen(false);
   };
 
@@ -188,38 +179,43 @@ export const Header = (): React.JSX.Element => {
           </button>
         </div>
 
-        {isMobileMenuOpen && (
-          <div
-            className={styles.overlay}
-            onClick={handleCloseMobile}
-            onKeyDown={(e) => {
-              if (e.key === 'Escape') {
-                handleCloseMobile();
-              }
-            }}
-            role="button"
-            tabIndex={0}
-            aria-label="Close menu"
-          />
-        )}
-
-        <ul
-          className={`${styles.mobileNav} ${isMobileMenuOpen ? styles.mobileNavOpen : ''}`}
-        >
-          {NAV_ITEMS.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                className={`${styles.mobileNavLink} ${activeSection === item.id ? styles.active : ''}`}
-                onClick={(e) => {
-                  handleNavClick(e, item.id);
+        {createPortal(
+          <>
+            {isMobileMenuOpen && (
+              <div
+                className={styles.overlay}
+                onClick={handleCloseMobile}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') {
+                    handleCloseMobile();
+                  }
                 }}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+                role="button"
+                tabIndex={0}
+                aria-label="Close menu"
+              />
+            )}
+
+            <ul
+              className={`${styles.mobileNav} ${isMobileMenuOpen ? styles.mobileNavOpen : ''}`}
+            >
+              {NAV_ITEMS.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    className={`${styles.mobileNavLink} ${activeSection === item.id ? styles.active : ''}`}
+                    onClick={(e) => {
+                      handleNavClick(e, item.id);
+                    }}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>,
+          document.body
+        )}
       </nav>
     </header>
   );

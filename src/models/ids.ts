@@ -1,11 +1,14 @@
 import type {
   NAV_ITEMS,
-  SOCIAL_LINKS,
-  SKILL_CATEGORIES,
   PORTFOLIO_FILTERS,
+  SECTION_LABELS,
+  SKILL_CATEGORIES,
+  SOCIAL_LINKS,
 } from '@/data';
 
 export type NavItemId = (typeof NAV_ITEMS)[number]['id'];
+
+export type SectionId = keyof typeof SECTION_LABELS;
 
 export type SocialIconId = (typeof SOCIAL_LINKS)[number]['icon'];
 

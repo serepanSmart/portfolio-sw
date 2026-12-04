@@ -13,8 +13,6 @@
   transform: translateY(0);
 }
 
-/* ─── Section Header ─────────────────────── */
-
 .header {
   text-align: center;
   margin-bottom: var(--space-16);
@@ -31,8 +29,6 @@
   margin-bottom: var(--space-3);
 }
 
-/* ─── Star Wars Outline Title ────────────── */
-
 .title {
   font-family: var(--font-starwars);
   font-size: var(--text-4xl);
@@ -45,8 +41,6 @@
   filter: drop-shadow(0 0 2px var(--color-accent-primary))
     drop-shadow(0 0 10px var(--color-accent-primary-glow));
 }
-
-/* ─── Lightsaber Divider ─────────────────── */
 
 .saber {
   display: flex;
@@ -71,7 +65,7 @@
   max-width: 100%;
 }
 
-@media (max-width: 768px) {
+@container column (max-width: 768px) {
   .section {
     padding: var(--section-padding-mobile) var(--space-4);
   }

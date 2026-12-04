@@ -30,21 +30,21 @@ export const SocialIcon = ({
   label,
   className = '',
 }: SocialIconProps): React.JSX.Element => (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`${styles.link} ${className}`}
-      aria-label={label}
-      title={label}
+  <a
+    href={url}
+    target="_blank"
+    rel="noopener noreferrer"
+    className={`${styles.link} ${className}`}
+    aria-label={label}
+    title={label}
+  >
+    <svg
+      className={styles.icon}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
     >
-      <svg
-        className={styles.icon}
-        viewBox="0 0 24 24"
-        fill="currentColor"
-        aria-hidden="true"
-      >
-        <path d={getIconPath(icon)} />
-      </svg>
-    </a>
+      <path d={getIconPath(icon)} />
+    </svg>
+  </a>
 );

@@ -1,0 +1,390 @@
+.pane {
+  --hud-text: #ffb347;
+  --hud-line: rgb(255 184 71 / 0.55);
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #e8a76f;
+  isolation: isolate;
+}
+
+[data-theme='dark'] .pane {
+  background: #1a1d3d;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+}
+
+.stage canvas {
+  display: block;
+}
+
+.labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 0.35rem 0.8rem 0.4rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  background: rgb(8 12 14 / 0.78);
+  color: var(--hud-text);
+  font-family: var(--font-mono);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 22%, transparent);
+  cursor: pointer;
+  pointer-events: auto;
+  white-space: nowrap;
+  will-change: transform;
+  backdrop-filter: blur(3px);
+  transition:
+    opacity 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    scale 180ms ease;
+}
+
+.label::before,
+.label::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--accent);
+  pointer-events: none;
+}
+
+.label::before {
+  top: -3px;
+  left: -3px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.label::after {
+  right: -3px;
+  bottom: -3px;
+  border-top: 0;
+  border-left: 0;
+}
+
+.label[data-visible='false'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.label[data-state='hover'],
+.label[data-state='true'] {
+  background: color-mix(in srgb, var(--accent) 24%, rgb(8 12 14 / 0.9));
+  scale: 1.06;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.labelCode {
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+}
+
+.labelTitle {
+  font-family: var(--font-sw-ui);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+
+.labelPlace {
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.68;
+}
+
+.toolbar {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  right: var(--space-4);
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.42rem 0.85rem;
+  border: 1px solid var(--hud-line);
+  background: rgb(8 12 14 / 0.78);
+  color: var(--hud-text);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+  backdrop-filter: blur(3px);
+  clip-path: polygon(
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%,
+    0 8px
+  );
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.chip:hover {
+  background: rgb(255 184 71 / 0.18);
+  color: #fff;
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--sw-yellow);
+  outline-offset: 2px;
+}
+
+.chipKey {
+  color: var(--hud-text);
+  opacity: 0.6;
+  font-size: 0.62rem;
+}
+
+.chipOn {
+  background: rgb(255 184 71 / 0.28);
+}
+
+.chipRight {
+  margin-left: auto;
+}
+
+.crumb {
+  opacity: 0.65;
+}
+
+.zoom {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  left: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.zoomBtn {
+  min-width: 2.4rem;
+  min-height: 2.4rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--hud-line);
+  background: rgb(8 12 14 / 0.78);
+  color: var(--hud-text);
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  backdrop-filter: blur(3px);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.zoomWide {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.zoomBtn:hover {
+  background: rgb(255 184 71 / 0.18);
+  color: #fff;
+}
+
+.zoomBtn:focus-visible {
+  outline: 2px solid var(--sw-yellow);
+  outline-offset: 2px;
+}
+
+.hint {
+  position: absolute;
+  left: var(--space-4);
+  bottom: calc(var(--space-3) + 3rem);
+  max-width: calc(100% - var(--space-8));
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--hud-line);
+  background: rgb(8 12 14 / 0.78);
+  color: var(--hud-text);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  pointer-events: none;
+  white-space: normal;
+  animation: hintIn 600ms ease 1.2s both;
+}
+
+.hintDot {
+  width: 7px;
+  height: 7px;
+  background: var(--hud-text);
+  box-shadow: 0 0 0 4px rgb(255 184 71 / 0.22);
+  animation: blink 1.4s steps(2) infinite;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: var(--space-3);
+  justify-items: center;
+  background: #080b0d;
+  color: var(--hud-text);
+  transition:
+    opacity 700ms ease,
+    visibility 700ms ease;
+}
+
+.loadingDone {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loadingBar {
+  width: 180px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, currentColor, transparent) 0
+    0 / 50% 100% no-repeat;
+  animation: scan 1.1s ease-in-out infinite;
+}
+
+.loadingText {
+  font-family: var(--font-sw-ui);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.loadingCode {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  opacity: 0.55;
+}
+
+.pane::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgb(0 0 0 / 0.045) 0,
+    rgb(0 0 0 / 0.045) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+@keyframes blink {
+  to {
+    opacity: 0.25;
+  }
+}
+
+@keyframes scan {
+  from {
+    background-position: -100% 0;
+  }
+
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes hintIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .chipRight {
+    margin-left: 0;
+  }
+
+  .hint {
+    display: none;
+  }
+
+  .zoomBtn {
+    min-width: 2rem;
+    min-height: 2rem;
+    padding: 0.2rem 0.5rem;
+  }
+
+  .zoomWide {
+    font-size: 0.6rem;
+  }
+
+  .chip {
+    padding: 0.32rem 0.6rem;
+    font-size: 0.64rem;
+  }
+
+  .crumb {
+    display: none;
+  }
+
+  .labelTitle {
+    font-size: 0.9rem;
+  }
+
+  .labelPlace,
+  .labelCode {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loadingBar,
+  .hint,
+  .hintDot {
+    animation: none;
+  }
+}

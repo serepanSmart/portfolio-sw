@@ -39,7 +39,7 @@
   gap: var(--space-5);
 }
 
-@media (max-width: 768px) {
+@container column (max-width: 768px) {
   .grid {
     grid-template-columns: 1fr;
   }

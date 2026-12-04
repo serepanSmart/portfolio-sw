@@ -4,8 +4,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 100dvh;
-  padding: var(--space-24) var(--space-6) var(--space-12);
+  min-height: calc(100dvh - 72px);
+  padding: var(--space-12) var(--space-6) var(--space-12);
   text-align: center;
   overflow: hidden;
 }
@@ -18,8 +18,6 @@
   animation: fadeIn 1.5s ease-out 3s both;
   opacity: 0;
 }
-
-/* ─── "A long time ago..." ───────────────── */
 
 .introWrapper {
   position: absolute;
@@ -38,8 +36,6 @@
   letter-spacing: var(--tracking-wide);
 }
 
-/* ─── Star Wars Name with Border Lines ───── */
-
 .name {
   display: flex;
   flex-direction: column;
@@ -50,7 +46,6 @@
   padding: var(--space-6) 0;
 }
 
-/* Top border — double line like the SW logo */
 .name::before,
 .name::after {
   content: '';
@@ -79,7 +74,7 @@
 
 .nameMain {
   font-family: var(--font-starwars);
-  font-size: var(--text-hero);
+  font-size: clamp(2.6rem, 14cqi, 7rem);
   font-weight: var(--weight-regular);
   letter-spacing: var(--tracking-wider);
   display: block;
@@ -88,8 +83,6 @@
   paint-order: stroke fill;
   filter: drop-shadow(0 0 8px var(--color-accent-primary-glow));
 }
-
-/* ─── Crawl text ─────────────────────────── */
 
 .crawlWrapper {
   max-width: 550px;
@@ -124,8 +117,6 @@
   line-height: var(--leading-relaxed);
 }
 
-/* ─── CTA Buttons ────────────────────────── */
-
 .actions {
   display: flex;
   gap: var(--space-4);
@@ -138,9 +129,10 @@
   display: inline-flex;
   align-items: center;
   padding: var(--space-3) var(--space-8);
-  font-family: var(--font-heading);
+  font-family: var(--font-sw-ui);
   font-size: var(--text-lg);
-  letter-spacing: var(--tracking-wider);
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
   transition:
@@ -169,15 +161,11 @@
   background: var(--color-accent-primary-muted);
 }
 
-/* ─── Social Links ───────────────────────── */
-
 .socials {
   display: flex;
   gap: var(--space-3);
   margin-top: var(--space-4);
 }
-
-/* ─── Scroll Indicator ───────────────────── */
 
 .scrollIndicator {
   position: absolute;
@@ -194,8 +182,6 @@
   height: 40px;
   background: linear-gradient(180deg, var(--color-accent-primary), transparent);
 }
-
-/* ─── Animations ─────────────────────────── */
 
 @keyframes introFade {
   0% {
@@ -241,9 +227,7 @@
   }
 }
 
-/* ─── Responsive ─────────────────────────── */
-
-@media (max-width: 768px) {
+@container column (max-width: 768px) {
   .hero {
     padding: var(--space-20) var(--space-4) var(--space-12);
   }

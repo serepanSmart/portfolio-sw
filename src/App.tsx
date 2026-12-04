@@ -1,73 +1,118 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
+
 import { Chat } from '@/components/features/chat/chat';
+import { Footer } from '@/components/features/footer/footer';
 import { Header } from '@/components/features/header/header';
 import { Hero } from '@/components/features/hero/hero';
-import { Footer } from '@/components/features/footer/footer';
-import { StarField } from '@/components/ui/star-field/star-field';
-import { ScrollToTop } from '@/components/ui/scroll-to-top/scroll-to-top';
 import { Loader } from '@/components/ui/loader/loader';
+import { Resizer } from '@/components/ui/resizer/resizer';
+import { ScrollToTop } from '@/components/ui/scroll-to-top/scroll-to-top';
+import { StarField } from '@/components/ui/star-field/star-field';
+import { WorldPane } from '@/components/world/world-pane';
+import { useSectionSpy } from '@/hooks';
+import { useLayoutStore } from '@/stores';
+import { cssVars } from '@/utils/css-vars';
+
 import styles from '@/app.module.css';
 
-const About = lazy(() =>
-  import('@/components/features/about/about').then((m) => ({
-    default: m.About,
-  }))
+const lazySection = <K extends string>(
+  load: () => Promise<Record<K, React.ComponentType>>,
+  name: K
+): React.LazyExoticComponent<React.ComponentType> =>
+  lazy(() => load().then((m) => ({ default: m[name] })));
+
+const About = lazySection(
+  () => import('@/components/features/about/about'),
+  'About'
+);
+const Skills = lazySection(
+  () => import('@/components/features/skills/skills'),
+  'Skills'
+);
+const Experience = lazySection(
+  () => import('@/components/features/experience/experience'),
+  'Experience'
+);
+const Clients = lazySection(
+  () => import('@/components/features/clients/clients'),
+  'Clients'
+);
+const Portfolio = lazySection(
+  () => import('@/components/features/portfolio/portfolio'),
+  'Portfolio'
+);
+const Certifications = lazySection(
+  () => import('@/components/features/certifications/certifications'),
+  'Certifications'
+);
+const Contact = lazySection(
+  () => import('@/components/features/contact/contact'),
+  'Contact'
 );
 
-const Skills = lazy(() =>
-  import('@/components/features/skills/skills').then((m) => ({
-    default: m.Skills,
-  }))
-);
+const Sections = (): React.JSX.Element => {
+  useSectionSpy();
 
-const Experience = lazy(() =>
-  import('@/components/features/experience/experience').then((m) => ({
-    default: m.Experience,
-  }))
-);
+  return (
+    <Suspense fallback={<Loader />}>
+      <About />
+      <Skills />
+      <Experience />
+      <Clients />
+      <Portfolio />
+      <Certifications />
+      <Contact />
+    </Suspense>
+  );
+};
 
-const Clients = lazy(() =>
-  import('@/components/features/clients/clients').then((m) => ({
-    default: m.Clients,
-  }))
-);
+export const App = (): React.JSX.Element => {
+  const textMode = useLayoutStore((s) => s.textMode);
+  const toggleTextMode = useLayoutStore((s) => s.toggleTextMode);
+  const worldWidth = useLayoutStore((s) => s.worldWidth);
 
-const Portfolio = lazy(() =>
-  import('@/components/features/portfolio/portfolio').then((m) => ({
-    default: m.Portfolio,
-  }))
-);
+  useEffect(() => {
+    document.documentElement.dataset.world = textMode ? 'off' : 'on';
+  }, [textMode]);
 
-const Certifications = lazy(() =>
-  import('@/components/features/certifications/certifications').then((m) => ({
-    default: m.Certifications,
-  }))
-);
+  const style = cssVars({ '--world-width': `${String(worldWidth)}vw` });
 
-const Contact = lazy(() =>
-  import('@/components/features/contact/contact').then((m) => ({
-    default: m.Contact,
-  }))
-);
-
-export const App = (): React.JSX.Element => (
-  <div className={styles.app}>
-    <StarField />
-    <Header />
-    <main className={styles.main}>
-      <Hero />
-      <Suspense fallback={<Loader />}>
-        <About />
-        <Skills />
-        <Experience />
-        <Clients />
-        <Portfolio />
-        <Certifications />
-        <Contact />
-      </Suspense>
-    </main>
-    <Footer />
-    <ScrollToTop />
-    <Chat />
-  </div>
-);
+  return (
+    <div
+      className={`${styles.app} ${textMode ? styles.textMode : ''}`}
+      style={style}
+    >
+      {textMode && <StarField />}
+      {!textMode && (
+        <>
+          <aside
+            className={styles.world}
+            aria-label="Interactive map of the portfolio"
+          >
+            <WorldPane />
+          </aside>
+          <Resizer />
+        </>
+      )}
+      <div className={styles.column}>
+        <Header />
+        <main className={styles.main}>
+          {textMode && (
+            <button
+              type="button"
+              className={styles.worldToggle}
+              onClick={toggleTextMode}
+            >
+              Show the 3D spaceport
+            </button>
+          )}
+          <Hero />
+          <Sections />
+        </main>
+        <Footer />
+      </div>
+      <ScrollToTop />
+      <Chat />
+    </div>
+  );
+};

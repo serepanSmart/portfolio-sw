@@ -5,3 +5,4 @@ export { Section } from './section/section';
 export { Badge } from './badge/badge';
 export { SkillBar } from './skill-bar/skill-bar';
 export { SocialIcon } from './social-icon/social-icon';
+export { Resizer } from './resizer/resizer';

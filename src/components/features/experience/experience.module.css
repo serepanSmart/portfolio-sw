@@ -87,7 +87,7 @@
 }
 
 .company {
-  font-family: var(--font-heading);
+  font-family: var(--font-sw-ui);
   font-size: var(--text-xl);
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
@@ -156,7 +156,7 @@
   gap: var(--space-2);
 }
 
-@media (max-width: 768px) {
+@container column (max-width: 768px) {
   .line {
     left: 16px;
   }

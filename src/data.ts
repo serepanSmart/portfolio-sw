@@ -1,22 +1,38 @@
-// ============================================
 // "Do. Or do not. There is no try." — Yoda
-// ============================================
 
-import type { ExperienceEntry } from './models';
+import type { ExperienceEntry, SectionId } from './models';
 
-// ─── Navigation ─────────────────────────────
+export const SECTION_LABELS = {
+  hero: 'Home Base',
+  about: 'The Force',
+  skills: 'Arsenal',
+  experience: 'Missions',
+  clients: 'Allies',
+  portfolio: 'Holocron',
+  certifications: 'Jedi Trials',
+  contact: 'Transmissions',
+} as const;
+
+export const SECTION_IDS: readonly SectionId[] = [
+  'hero',
+  'about',
+  'skills',
+  'experience',
+  'clients',
+  'portfolio',
+  'certifications',
+  'contact',
+];
 
 export const NAV_ITEMS = [
-  { id: 'hero', label: 'Home Base' },
-  { id: 'about', label: 'The Force' },
-  { id: 'skills', label: 'Arsenal' },
-  { id: 'experience', label: 'Missions' },
-  { id: 'clients', label: 'Allies' },
-  { id: 'portfolio', label: 'Holocron' },
-  { id: 'contact', label: 'Transmissions' },
+  { id: 'hero', label: SECTION_LABELS.hero },
+  { id: 'about', label: SECTION_LABELS.about },
+  { id: 'skills', label: SECTION_LABELS.skills },
+  { id: 'experience', label: SECTION_LABELS.experience },
+  { id: 'clients', label: SECTION_LABELS.clients },
+  { id: 'portfolio', label: SECTION_LABELS.portfolio },
+  { id: 'contact', label: SECTION_LABELS.contact },
 ] as const;
-
-// ─── Personal Info ──────────────────────────
 
 export const PERSONAL_INFO = {
   name: 'serhii vovna',
@@ -29,8 +45,6 @@ export const PERSONAL_INFO = {
   avatar: '/images/avatar.png',
 } as const;
 
-// ─── Contact Info ───────────────────────────
-
 export const CONTACT_INFO = {
   phone: '+380634953048',
   email: 'serepanvovna@gmail.com',
@@ -39,8 +53,6 @@ export const CONTACT_INFO = {
   telegram: '+380634953048',
   whatsapp: '+380634953048',
 } as const;
-
-// ─── Social Links ───────────────────────────
 
 export const SOCIAL_LINKS = [
   {
@@ -68,8 +80,6 @@ export const SOCIAL_LINKS = [
     icon: 'github',
   },
 ] as const;
-
-// ─── Skills (The Arsenal) ───────────────────
 
 export const SKILL_CATEGORIES = [
   {
@@ -141,8 +151,6 @@ export const SKILL_CATEGORIES = [
     ],
   },
 ] as const;
-
-// ─── Work Experience (Missions) ─────────────
 
 export const EXPERIENCE: readonly ExperienceEntry[] = [
   {
@@ -306,8 +314,6 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
   },
 ] as const;
 
-// ─── Clients (Allies in the Galaxy) ─────────
-
 export const CLIENTS = [
   { id: 'icims', name: 'iCIMS', url: 'https://www.icims.com' },
   { id: 'jollytech', name: 'JollyTech', url: 'https://www.jollytech.com' },
@@ -379,8 +385,6 @@ export const CLIENTS = [
   },
 ] as const;
 
-// ─── Portfolio / Projects (Holocron Archive) ─
-
 export const PORTFOLIO_FILTERS = [
   { id: 'all', label: 'All Missions' },
   { id: 'spa', label: 'SPA / Dashboard' },
@@ -450,8 +454,6 @@ export const PORTFOLIO_ITEMS = [
   },
 ] as const;
 
-// ─── Certifications (Jedi Trials) ───────────
-
 export const CERTIFICATIONS = [
   {
     id: 'hubspot',
@@ -493,16 +495,12 @@ export const CERTIFICATIONS = [
   },
 ] as const;
 
-// ─── Stats (Galactic Metrics) ───────────────
-
 export const STATS = [
   { id: 'experience', label: 'Years of Force', value: 7, suffix: '+' },
   { id: 'projects', label: 'Missions Completed', value: 25, suffix: '+' },
   { id: 'clients', label: 'Allies Served', value: 15, suffix: '+' },
   { id: 'coffee', label: 'Cups of Caf', value: 12000, suffix: '+' },
 ] as const;
-
-// ─── Soft Skills (Jedi Traits) ──────────────
 
 export const SOFT_SKILLS = [
   {
@@ -537,15 +535,11 @@ export const SOFT_SKILLS = [
   },
 ] as const;
 
-// ─── Languages ──────────────────────────────
-
 export const LANGUAGES = [
   { id: 'english', name: 'English', level: 'Upper-Intermediate (B2 CEFR)' },
   { id: 'ukrainian', name: 'Ukrainian', level: 'Native' },
   { id: 'russian', name: 'Russian', level: 'Native' },
 ] as const;
-
-// ─── Testimonials (Hologram Messages) ───────
 
 export const TESTIMONIALS = [
   {
@@ -558,16 +552,12 @@ export const TESTIMONIALS = [
   },
 ] as const;
 
-// ─── Theme Config ───────────────────────────
-
 export const THEME_CONFIG = {
   DARK: 'dark',
   LIGHT: 'light',
   STORAGE_KEY: 'sv-portfolio-theme',
   DEFAULT: 'dark',
 } as const;
-
-// ─── Star Wars Quotes (Easter Eggs) ─────────
 
 export const SW_QUOTES = [
   { text: 'Do. Or do not. There is no try.', author: 'Yoda' },
@@ -597,8 +587,6 @@ export const SW_QUOTES = [
   { text: 'This is the way.', author: 'The Mandalorian' },
 ] as const;
 
-// ─── Section Titles (Crawl Text Style) ──────
-
 export const SECTION_TITLES = {
   hero: { title: 'A New Developer', subtitle: 'Episode VII' },
   about: { title: 'The Force Awakens', subtitle: 'About Me' },
@@ -613,10 +601,7 @@ export const SECTION_TITLES = {
   contact: { title: 'open channel', subtitle: 'Get In Touch' },
 } as const;
 
-// ─── Animations ─────────────────────────────
-
 export const ANIMATION = {
-  STAR_COUNT: 200,
   LIGHTSABER_GLOW_DURATION: 2,
   SECTION_REVEAL_DELAY: 0.15,
   SECTION_REVEAL_DURATION: 0.6,

@@ -9,7 +9,7 @@
 }
 
 .crawlText {
-  font-family: var(--font-heading);
+  font-family: var(--font-sw-ui);
   font-size: var(--text-lg);
   letter-spacing: var(--tracking-widest);
   text-transform: uppercase;

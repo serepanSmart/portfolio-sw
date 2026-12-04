@@ -1,167 +1,162 @@
 import { useEffect, useRef } from 'react';
 
-import { ANIMATION } from '@/data';
-import { useTheme } from '@/hooks';
+import { useSectionStore } from '@/stores';
+import { prefersReducedMotion } from '@/utils/motion';
 
 import styles from './star-field.module.css';
 
+// "Punch it, Chewie!" — Han Solo
+
 interface Star {
+  hue: number;
+  px: number;
+  py: number;
   x: number;
   y: number;
   z: number;
-  prevZ: number;
-  radius: number;
-  opacity: number;
 }
 
-// "Punch it, Chewie!" — Han Solo
+const STAR_COUNT = 420;
+const DEPTH = 1;
+const CRUISE = 0.09;
+const JUMP = 2.4;
+const JUMP_MS = 1300;
 
-const SPEED = 0.004;
-const MAX_DEPTH = 1000;
-const STREAK_LENGTH = 6;
-
-const createStar = (width: number, height: number): Star => {
-  const z = Math.random() * MAX_DEPTH;
-
-  return {
-    x: (Math.random() - 0.5) * width * 2,
-    y: (Math.random() - 0.5) * height * 2,
-    z,
-    prevZ: z,
-    radius: Math.random() * 1.2 + 0.3,
-    opacity: Math.random() * 0.6 + 0.4,
-  };
+const spawn = (star: Star, far: boolean): void => {
+  const angle = Math.random() * Math.PI * 2;
+  const radius = 0.04 + Math.random() * 1.1;
+  star.x = Math.cos(angle) * radius;
+  star.y = Math.sin(angle) * radius;
+  star.z = far ? DEPTH : 0.05 + Math.random() * DEPTH;
+  star.px = Number.NaN;
+  star.py = Number.NaN;
+  star.hue = Math.random();
 };
 
-const createStars = (width: number, height: number): Star[] =>
-  Array.from({ length: ANIMATION.STAR_COUNT }, () => createStar(width, height));
+const createStars = (): Star[] =>
+  Array.from({ length: STAR_COUNT }, () => {
+    const star: Star = { hue: 0, px: 0, py: 0, x: 0, y: 0, z: 0 };
+    spawn(star, false);
+    return star;
+  });
 
-export const StarField = (): React.JSX.Element => {
+const HyperspaceCanvas = (): React.JSX.Element => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const starsRef = useRef<Star[]>([]);
-  const animationRef = useRef<number | null>(null);
-  const { isDark } = useTheme();
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    const ctx = canvas?.getContext('2d');
 
-    if (!canvas) {
-      return;
+    if (!canvas || !ctx) {
+      return undefined;
     }
 
-    const ctx = canvas.getContext('2d');
+    const stars = createStars();
+    const reduced = prefersReducedMotion();
+    let width = 0;
+    let height = 0;
+    let raf = 0;
+    let last = performance.now();
+    let speed = CRUISE;
+    let jumpUntil = 0;
 
-    if (!ctx) {
-      return;
-    }
-
-    let width = window.innerWidth;
-    let height = window.innerHeight;
-
-    const handleResize = (): void => {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = width;
-      canvas.height = height;
-      starsRef.current = createStars(width, height);
+    const resize = (): void => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      stars.forEach((s) => {
+        s.px = Number.NaN;
+      });
     };
 
-    handleResize();
+    const unsubscribe = useSectionStore.subscribe((state, prev) => {
+      if (!reduced && state.activeSection !== prev.activeSection) {
+        jumpUntil = performance.now() + JUMP_MS;
+      }
+    });
 
-    const animate = (): void => {
-      // Semi-transparent clear for motion trail
-      ctx.fillStyle = isDark
-        ? 'rgba(0, 0, 0, 0.15)'
-        : 'rgba(245, 240, 225, 0.2)';
+    const frame = (now: number): void => {
+      raf = requestAnimationFrame(frame);
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+
+      if (document.hidden) {
+        return;
+      }
+
+      const jumping = now < jumpUntil;
+      const target = jumping ? JUMP : CRUISE * (reduced ? 0.3 : 1);
+      speed += (target - speed) * (1 - Math.exp(-(jumping ? 5 : 2.2) * dt));
+      const streak = Math.min(1, (speed - CRUISE) / (JUMP - CRUISE));
+
+      ctx.fillStyle = `rgba(2, 3, 10, ${String(0.55 - streak * 0.35)})`;
       ctx.fillRect(0, 0, width, height);
 
       const cx = width / 2;
       const cy = height / 2;
+      const focal = Math.max(width, height) * 0.5;
 
-      starsRef.current.forEach((star) => {
-        // Store previous z for streak
-        star.prevZ = star.z;
+      stars.forEach((s) => {
+        s.z -= speed * dt;
 
-        // Move star toward viewer
-        star.z -= SPEED * MAX_DEPTH;
-
-        // Reset star when it passes the viewer
-        if (star.z <= 0) {
-          star.z = MAX_DEPTH;
-          star.prevZ = MAX_DEPTH;
-          star.x = (Math.random() - 0.5) * width * 2;
-          star.y = (Math.random() - 0.5) * height * 2;
-        }
-
-        // Project 3D → 2D (current position)
-        const scale = 300 / star.z;
-        const sx = cx + star.x * scale;
-        const sy = cy + star.y * scale;
-
-        // Project 3D → 2D (previous position for streak)
-        const prevScale = 300 / star.prevZ;
-        const prevSx = cx + star.x * prevScale;
-        const prevSy = cy + star.y * prevScale;
-
-        // Size & brightness increase as star gets closer
-        const depth = 1 - star.z / MAX_DEPTH;
-        const alpha = isDark
-          ? star.opacity * depth
-          : star.opacity * depth * 0.25;
-        const size = star.radius * scale * 0.5;
-
-        // Skip if outside viewport
-        if (sx < -50 || sx > width + 50 || sy < -50 || sy > height + 50) {
+        if (s.z <= 0.02) {
+          spawn(s, true);
           return;
         }
 
-        // Color
-        const color = isDark
-          ? `rgba(200, 220, 255, ${String(alpha)})`
-          : `rgba(160, 150, 130, ${String(alpha)})`;
+        const sx = cx + (s.x / s.z) * focal;
+        const sy = cy + (s.y / s.z) * focal;
 
-        if (isDark && depth > 0.3) {
-          // Draw streak line (hyperspace effect — dark mode only)
-          const streakAlpha = alpha * 0.6;
+        if (sx < -40 || sx > width + 40 || sy < -40 || sy > height + 40) {
+          spawn(s, true);
+          return;
+        }
+
+        const near = 1 - s.z / DEPTH;
+        const alpha = Math.min(1, near * 1.4);
+        const blue = 200 + Math.round(s.hue * 55);
+
+        if (!Number.isNaN(s.px)) {
+          ctx.strokeStyle = `rgba(${String(190 + streak * 40)}, ${String(215 + streak * 25)}, ${String(blue)}, ${String(alpha)})`;
+          ctx.lineWidth = 0.6 + near * (1.4 + streak * 1.2);
           ctx.beginPath();
-          ctx.moveTo(prevSx, prevSy);
+          ctx.moveTo(s.px, s.py);
           ctx.lineTo(sx, sy);
-          ctx.strokeStyle = `rgba(200, 220, 255, ${String(streakAlpha)})`;
-          ctx.lineWidth = Math.min(size * STREAK_LENGTH, 3);
           ctx.stroke();
         }
 
-        // Draw star point
-        ctx.beginPath();
-        ctx.arc(sx, sy, Math.max(size, 0.3), 0, Math.PI * 2);
-        ctx.fillStyle = color;
-        ctx.fill();
-
-        // Glow for close/bright stars (dark mode)
-        if (isDark && depth > 0.7 && size > 1) {
-          ctx.beginPath();
-          ctx.arc(sx, sy, size * 3, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(200, 220, 255, ${String(alpha * 0.08)})`;
-          ctx.fill();
-        }
+        s.px = sx;
+        s.py = sy;
       });
 
-      animationRef.current = requestAnimationFrame(animate);
+      if (streak > 0.05) {
+        const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, focal * 0.6);
+        glow.addColorStop(0, `rgba(170, 210, 255, ${String(streak * 0.25)})`);
+        glow.addColorStop(1, 'rgba(170, 210, 255, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, width, height);
+      }
     };
 
-    animate();
-
-    window.addEventListener('resize', handleResize);
+    resize();
+    ctx.fillStyle = 'rgb(2, 3, 10)';
+    ctx.fillRect(0, 0, width, height);
+    raf = requestAnimationFrame(frame);
+    window.addEventListener('resize', resize);
 
     return (): void => {
-      if (animationRef.current !== null) {
-        cancelAnimationFrame(animationRef.current);
-      }
-      window.removeEventListener('resize', handleResize);
+      cancelAnimationFrame(raf);
+      unsubscribe();
+      window.removeEventListener('resize', resize);
     };
-  }, [isDark]);
+  }, []);
 
   return (
     <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
   );
 };
+
+export const StarField = (): React.JSX.Element => <HyperspaceCanvas />;

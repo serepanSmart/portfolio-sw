@@ -4,8 +4,6 @@
   gap: var(--space-4);
 }
 
-/* ─── Client Card ────────────────────────── */
-
 .card {
   position: relative;
   display: flex;
@@ -26,8 +24,6 @@
   border-color: var(--saber-color, var(--color-border-accent));
   transform: translateY(-3px);
 }
-
-/* ─── Corner Brackets ────────────────────── */
 
 .corner {
   position: absolute;
@@ -109,8 +105,6 @@
   opacity: 0.6;
 }
 
-/* ─── Mini Lightsaber ────────────────────── */
-
 .saber {
   display: flex;
   align-items: center;
@@ -146,8 +140,6 @@
     0 0 12px var(--saber-glow, var(--color-accent-primary-glow));
 }
 
-/* ─── Client Name ────────────────────────── */
-
 .name {
   font-family: var(--font-body);
   font-size: var(--text-sm);
@@ -162,8 +154,6 @@
 .card:hover .name {
   color: var(--saber-color, var(--color-accent-primary));
 }
-
-/* ─── Link Icon ──────────────────────────── */
 
 .linkIcon {
   width: 12px;
@@ -184,8 +174,6 @@
   transform: translate(0, 0);
   color: var(--saber-color, var(--color-text-muted));
 }
-
-/* ─── Show More/Less Toggle ──────────────── */
 
 .toggleWrapper {
   display: flex;
@@ -210,8 +198,6 @@
   border-color: var(--color-border-accent);
   transform: translateY(-2px);
 }
-
-/* ─── Button Lightsabers ─────────────────── */
 
 .btnSaber {
   display: flex;
@@ -258,10 +244,8 @@
   width: 30px;
 }
 
-/* ─── Button Text ────────────────────────── */
-
 .btnText {
-  font-family: var(--font-heading);
+  font-family: var(--font-sw-ui);
   font-size: var(--text-lg);
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
@@ -273,9 +257,7 @@
   color: var(--color-accent-primary);
 }
 
-/* ─── Responsive ─────────────────────────── */
-
-@media (max-width: 480px) {
+@container column (max-width: 480px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);
   }

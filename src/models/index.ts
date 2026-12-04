@@ -22,9 +22,18 @@ export type { Theme } from './theme';
 
 export type {
   NavItemId,
+  SectionId,
   SocialIconId,
   SkillCategoryId,
   PortfolioFilterId,
 } from './ids';
 
 export type { ChatMessage } from './chat';
+
+export type {
+  BuildingKind,
+  CameraView,
+  District,
+  DistrictId,
+  Quality,
+} from './world';

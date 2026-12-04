@@ -114,8 +114,6 @@
   }
 }
 
-/* ─── Hologram Floating Text ─────────────── */
-
 .holoText {
   position: absolute;
   bottom: 118px;
@@ -134,7 +132,7 @@
 }
 
 .holoTextInner {
-  font-family: var(--font-heading);
+  font-family: var(--font-sw-ui);
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
@@ -189,11 +187,8 @@
     visibility var(--duration-slow) var(--ease-default),
     transform var(--duration-slow) var(--ease-out);
 
-  /* Trapezoid: wide top, narrow bottom like hologram beam */
   clip-path: polygon(0% 0%, 100% 0%, 92% 85%, 80% 100%, 20% 100%, 8% 85%);
 
-  /* Glow effect via box-shadow won't work with clip-path,
-     so we use filter instead */
   filter: drop-shadow(0 0 15px rgba(79, 164, 224, 0.12))
     drop-shadow(0 0 40px rgba(79, 164, 224, 0.05));
 }
@@ -204,8 +199,6 @@
   transform: translateY(0) scale(1);
 }
 
-/* ─── Inner border that follows the trapezoid ── */
-
 .panel::before {
   content: '';
   position: absolute;
@@ -215,8 +208,6 @@
   pointer-events: none;
   z-index: 4;
 }
-
-/* ─── Scanline Overlay ───────────────────── */
 
 .scanlines {
   position: absolute;
@@ -242,8 +233,6 @@
     background-position: 0 60px;
   }
 }
-
-/* ─── Hologram Flicker ───────────────────── */
 
 .flicker {
   position: absolute;
@@ -293,8 +282,6 @@
   );
 }
 
-/* ─── Header ─────────────────────────────── */
-
 .header {
   display: flex;
   align-items: center;
@@ -333,7 +320,7 @@
 }
 
 .headerTitle {
-  font-family: var(--font-heading);
+  font-family: var(--font-sw-ui);
   font-size: var(--text-sm);
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
@@ -364,8 +351,6 @@
   width: 14px;
   height: 14px;
 }
-
-/* ─── Messages Area ──────────────────────── */
 
 .messages {
   flex: 1;
@@ -421,8 +406,6 @@
   justify-content: flex-start;
 }
 
-/* ─── Avatar ─────────────────────────────── */
-
 .messageAvatar {
   width: 28px;
   height: 28px;
@@ -436,8 +419,6 @@
   flex-shrink: 0;
   margin-top: 2px;
 }
-
-/* ─── Message Bubbles ────────────────────── */
 
 .messageBubble {
   max-width: 80%;
@@ -466,8 +447,6 @@
 .bubbleAi .messageText {
   color: rgba(170, 205, 235, 0.85);
 }
-
-/* ─── Typing Indicator ───────────────────── */
 
 .typing {
   display: flex;
@@ -505,8 +484,6 @@
     opacity: 1;
   }
 }
-
-/* ─── Input Form ─────────────────────────── */
 
 .inputForm {
   display: flex;
@@ -589,10 +566,6 @@
   width: 16px;
   height: 16px;
 }
-
-/* ═══════════════════════════════════════════
-   RESPONSIVE
-   ═══════════════════════════════════════════ */
 
 @media (max-width: 480px) {
   .trigger {

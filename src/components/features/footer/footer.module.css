@@ -44,7 +44,7 @@
 }
 
 .quoteAuthor {
-  font-family: var(--font-heading);
+  font-family: var(--font-sw-ui);
   font-size: var(--text-lg);
   font-style: normal;
   letter-spacing: var(--tracking-wider);
@@ -75,4 +75,12 @@
 .tagline {
   font-size: var(--text-xs);
   color: var(--color-text-muted);
+}
+
+.disclaimer {
+  max-width: 46ch;
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  color: var(--color-text-muted);
+  text-align: center;
 }
