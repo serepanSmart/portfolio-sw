@@ -122,7 +122,7 @@
 
 @media (max-width: 900px) {
   .app {
-    --world-height: 44svh;
+    --world-height: var(--world-height-mobile, 44svh);
     --world-width: 100vw !important;
 
     grid-template-columns: minmax(0, 1fr);

@@ -60,3 +60,4 @@ All major sections use `React.lazy()` + `Suspense` for code-splitting. Each comp
 - When working with interfaces and parameters always place fields in alphabetical order, optional fields should be at the end, also in alphabetical order: `interface Some { aField: string; bField: string; aFieldOpt?: number }`.
 - Always avoid using type casting, strictly always don't use `as any`, and avoid other casting: `as unknown as something`.
 - Don't nest ternary operators
+- Never add comments to code. Code must be self-explanatory through naming.

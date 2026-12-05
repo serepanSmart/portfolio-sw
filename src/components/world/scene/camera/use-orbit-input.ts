@@ -25,6 +25,11 @@ interface PanState {
   pointerId: number;
 }
 
+interface TouchPoint {
+  x: number;
+  y: number;
+}
+
 export const useOrbitInput = (
   element: HTMLElement,
   rig: RefObject<RigState>
@@ -32,36 +37,27 @@ export const useOrbitInput = (
   useEffect(() => {
     const pan: PanState = { active: false, lastX: 0, lastY: 0, pointerId: -1 };
 
+    const pointers = new Map<number, TouchPoint>();
+
+    const getMid = (): TouchPoint => {
+      const pts = [...pointers.values()];
+      return {
+        x: ((pts[0]?.x ?? 0) + (pts[1]?.x ?? 0)) / 2,
+        y: ((pts[0]?.y ?? 0) + (pts[1]?.y ?? 0)) / 2,
+      };
+    };
+
+    let twoFingerLastMidX = 0;
+    let twoFingerLastMidY = 0;
+
     const capture = (id: number): void => {
       if (!element.hasPointerCapture(id)) {
         element.setPointerCapture(id);
       }
     };
 
-    const onDown = (e: PointerEvent): void => {
-      if (e.button !== 0) {
-        return;
-      }
-
-      if (e.shiftKey) {
-        pan.active = true;
-        pan.lastX = e.clientX;
-        pan.lastY = e.clientY;
-        pan.pointerId = e.pointerId;
-        capture(e.pointerId);
-      } else {
-        startDrag(e.pointerId, e.clientX);
-      }
-
-      wake(500);
-    };
-
-    const onPanMove = (e: PointerEvent): void => {
+    const applyPanDelta = (dx: number, dy: number): void => {
       const r = rig.current;
-      const dx = e.clientX - pan.lastX;
-      const dy = e.clientY - pan.lastY;
-      pan.lastX = e.clientX;
-      pan.lastY = e.clientY;
       const scale = (r.dist / Math.max(element.clientHeight, 1)) * PAN_SPEED;
       const cosA = Math.cos(r.az);
       const sinA = Math.sin(r.az);
@@ -75,39 +71,77 @@ export const useOrbitInput = (
         -MAX_PAN,
         MAX_PAN
       );
-      element.style.cursor = 'move';
     };
 
-    const onOrbitMove = (e: PointerEvent): void => {
-      const drag = cameraInput.drag;
-      const dx = e.clientX - drag.lastX;
-      drag.lastX = e.clientX;
-      drag.travel += Math.abs(dx);
-
-      if (drag.travel > DRAG_START_PX) {
-        capture(e.pointerId);
-        element.style.cursor = 'grabbing';
-        drag.deltaAz -= (dx / Math.max(element.clientWidth, 1)) * ORBIT_SPEED;
+    const onDown = (e: PointerEvent): void => {
+      if (e.button !== 0) {
+        return;
       }
+
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (e.shiftKey) {
+        pan.active = true;
+        pan.lastX = e.clientX;
+        pan.lastY = e.clientY;
+        pan.pointerId = e.pointerId;
+        capture(e.pointerId);
+      } else if (pointers.size === 2) {
+        endDrag();
+        const mid = getMid();
+        twoFingerLastMidX = mid.x;
+        twoFingerLastMidY = mid.y;
+        capture(e.pointerId);
+      } else {
+        startDrag(e.pointerId, e.clientX);
+      }
+
+      wake(500);
     };
 
     const onMove = (e: PointerEvent): void => {
       setOverCanvas(true);
       wake();
 
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (pointers.size === 2) {
+        const mid = getMid();
+        applyPanDelta(mid.x - twoFingerLastMidX, mid.y - twoFingerLastMidY);
+        twoFingerLastMidX = mid.x;
+        twoFingerLastMidY = mid.y;
+        element.style.cursor = 'move';
+        return;
+      }
+
       if (pan.active && e.pointerId === pan.pointerId) {
-        onPanMove(e);
+        const dx = e.clientX - pan.lastX;
+        const dy = e.clientY - pan.lastY;
+        pan.lastX = e.clientX;
+        pan.lastY = e.clientY;
+        applyPanDelta(dx, dy);
+        element.style.cursor = 'move';
         return;
       }
 
       const drag = cameraInput.drag;
 
       if (drag.active && e.pointerId === drag.pointerId) {
-        onOrbitMove(e);
+        drag.lastX = e.clientX;
+        drag.travel += Math.abs(e.clientX - drag.lastX);
+
+        if (drag.travel > DRAG_START_PX) {
+          capture(e.pointerId);
+          element.style.cursor = 'grabbing';
+          const dx = e.clientX - drag.lastX;
+          drag.deltaAz -= (dx / Math.max(element.clientWidth, 1)) * ORBIT_SPEED;
+        }
       }
     };
 
     const onUp = (e: PointerEvent): void => {
+      pointers.delete(e.pointerId);
+
       if (element.hasPointerCapture(e.pointerId)) {
         element.releasePointerCapture(e.pointerId);
       }
@@ -115,8 +149,12 @@ export const useOrbitInput = (
       if (pan.active && pan.pointerId === e.pointerId) {
         pan.active = false;
         pan.pointerId = -1;
-      } else {
+      } else if (pointers.size === 0) {
         endDrag();
+      } else if (pointers.size === 1) {
+        const [remainId, remainPos] = [...pointers.entries()][0];
+        startDrag(remainId, remainPos.x);
+        capture(remainId);
       }
 
       element.style.cursor = '';

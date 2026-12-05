@@ -35,6 +35,23 @@
 
 @media (max-width: 900px) {
   .resizer {
-    display: none;
+    top: auto;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 14px;
+    cursor: row-resize;
+  }
+
+  .grip {
+    width: 56px;
+    height: 4px;
+  }
+
+  .resizer:hover .grip,
+  .resizer:focus-visible .grip {
+    width: 96px;
+    height: 4px;
   }
 }

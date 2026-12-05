@@ -69,13 +69,17 @@ const Sections = (): React.JSX.Element => {
 export const App = (): React.JSX.Element => {
   const textMode = useLayoutStore((s) => s.textMode);
   const toggleTextMode = useLayoutStore((s) => s.toggleTextMode);
+  const worldHeight = useLayoutStore((s) => s.worldHeight);
   const worldWidth = useLayoutStore((s) => s.worldWidth);
 
   useEffect(() => {
     document.documentElement.dataset.world = textMode ? 'off' : 'on';
   }, [textMode]);
 
-  const style = cssVars({ '--world-width': `${String(worldWidth)}vw` });
+  const style = cssVars({
+    '--world-height-mobile': `${String(worldHeight)}svh`,
+    '--world-width': `${String(worldWidth)}vw`,
+  });
 
   return (
     <div
