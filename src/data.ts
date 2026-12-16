@@ -36,12 +36,12 @@ export const NAV_ITEMS = [
 
 export const PERSONAL_INFO = {
   name: 'serhii vovna',
-  title: 'Senior/Lead Frontend Developer',
-  subtitle: 'React / TypeScript Jedi',
+  title: 'Senior / Lead Fullstack Engineer',
+  subtitle: 'AI Native Fullstack Jedi — React | Node.js | TypeScript',
   tagline: 'May the clean code be with you.',
   description:
-    '7+ years wielding the Force of web development. Disciplined, analytical, and ready to lead your frontend squad into battle. Specializing in React ecosystems, TypeScript mastery, and scalable architecture.',
-  location: 'Ukraine',
+    '7+ years wielding the Force of web development — from federated React micro-frontends to Node.js/NestJS BFFs and AI-powered tooling. Currently leads Unity Cloud dashboard development and built a Claude Code MCP plugin that takes a Jira ticket and Figma design all the way to a tested, ready pull request.',
+  location: 'Kharkiv, Ukraine',
   avatar: '/images/avatar.png',
 } as const;
 
@@ -89,15 +89,42 @@ export const SKILL_CATEGORIES = [
     skills: [
       { name: 'TypeScript', level: 95 },
       { name: 'JavaScript (ES6+)', level: 95 },
-      { name: 'React', level: 95 },
+      { name: 'React 18/19', level: 95 },
       { name: 'Next.js', level: 80 },
-      { name: 'Redux / Redux Toolkit', level: 90 },
+      { name: 'Redux Toolkit', level: 90 },
       { name: 'Zustand', level: 95 },
+      { name: 'TanStack Query', level: 90 },
+      { name: 'React Native', level: 75 },
+    ],
+  },
+  {
+    id: 'backend',
+    title: 'Dark Side of the Stack',
+    icon: '🌑',
+    skills: [
+      { name: 'Node.js', level: 85 },
+      { name: 'NestJS', level: 80 },
+      { name: 'Express.js', level: 80 },
+      { name: 'MongoDB', level: 75 },
+      { name: 'REST APIs / BFF', level: 90 },
+      { name: 'JWT Auth', level: 80 },
+    ],
+  },
+  {
+    id: 'ai',
+    title: 'Force Sensitivity (AI)',
+    icon: '🤖',
+    skills: [
+      { name: 'Claude API (Anthropic)', level: 90 },
+      { name: 'Claude Code', level: 90 },
+      { name: 'Model Context Protocol (MCP)', level: 85 },
+      { name: 'Agent Skills & Subagents', level: 85 },
+      { name: 'LLM Integration', level: 85 },
     ],
   },
   {
     id: 'styling',
-    title: 'visual holocrons',
+    title: 'Visual Holocrons',
     icon: '🎨',
     skills: [
       { name: 'CSS3 / SASS / SCSS / LESS', level: 95 },
@@ -105,6 +132,7 @@ export const SKILL_CATEGORIES = [
       { name: 'Styled Components / CSS-in-JS', level: 85 },
       { name: 'Bootstrap', level: 85 },
       { name: 'HTML5', level: 95 },
+      { name: 'Storybook', level: 80 },
     ],
   },
   {
@@ -112,21 +140,14 @@ export const SKILL_CATEGORIES = [
     title: 'Lightsaber Tools',
     icon: '🔧',
     skills: [
+      { name: 'Rspack', level: 85 },
       { name: 'Vite', level: 90 },
       { name: 'Webpack', level: 85 },
-      { name: 'Gulp / Grunt', level: 75 },
+      { name: 'Module Federation', level: 85 },
+      { name: 'Yarn Workspaces / Lerna', level: 85 },
+      { name: 'GitHub Actions (CI/CD)', level: 80 },
+      { name: 'Docker', level: 75 },
       { name: 'Git / GitHub / GitLab', level: 90 },
-      { name: 'Storybook', level: 80 },
-    ],
-  },
-  {
-    id: 'data',
-    title: 'Data Hyperdrive',
-    icon: '🚀',
-    skills: [
-      { name: 'TanStack (React) Query', level: 90 },
-      { name: 'Axios', level: 85 },
-      { name: 'REST APIs', level: 90 },
     ],
   },
   {
@@ -137,6 +158,7 @@ export const SKILL_CATEGORIES = [
       { name: 'Vitest', level: 85 },
       { name: 'Jest', level: 85 },
       { name: 'React Testing Library', level: 85 },
+      { name: 'Playwright (E2E)', level: 80 },
     ],
   },
   {
@@ -144,9 +166,11 @@ export const SKILL_CATEGORIES = [
     title: 'The Jedi Code',
     icon: '📜',
     skills: [
-      { name: 'SOLID', level: 90 },
-      { name: 'DRY / KISS / YAGNI', level: 90 },
-      { name: 'JS Design Patterns', level: 85 },
+      { name: 'Micro-frontends', level: 90 },
+      { name: 'Monorepos', level: 90 },
+      { name: 'SOLID / DRY / KISS / YAGNI', level: 90 },
+      { name: 'Design Patterns', level: 85 },
+      { name: 'Core Web Vitals / Performance', level: 85 },
       { name: 'Agile (Scrum, Kanban)', level: 90 },
     ],
   },
@@ -156,49 +180,59 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
   {
     id: 'epam-lead-2',
     company: 'EPAM Systems',
-    role: 'Key / Lead Frontend Developer',
+    client: 'Unity Technologies',
+    role: 'Lead Fullstack Developer',
     period: 'Apr 2023 – Present',
     location: 'Remote',
     description:
-      'Leading the frontend squadron. Building common components, integrating AI-based services into custom dashboards, and commanding code review operations.',
+      'Building Unity Cloud dashboard — a federated React/TypeScript micro-frontend app in a Yarn workspaces monorepo serving cloud services to game studios and creators worldwide.',
     achievements: [
-      'Key/lead frontend developer on enterprise project',
-      'Project scope planning, refinement & task decomposition',
-      'Built common reusable component library',
-      'Service integration into custom dashboard',
-      'Integration of UI with AI-based services',
-      'Automated unit testing with Jest & React Testing Library',
+      'Built Unity Cloud dashboard (cloud.unity.com): federated React/TS micro-frontend in Yarn workspaces monorepo',
+      'Delivered Unity Asset Manager features end to end: asset grouping, side-panel redesign, comments — behind feature flags',
+      'Designed Node.js/NestJS BFF with MongoDB for per-user preferences: saved views, filters, shared search configs',
+      'Built REST API and MongoDB schema behind JWT auth, with Jest unit tests, Docker, and GitHub Actions CI',
+      'Built a Claude Code MCP plugin: Jira ticket + Figma design → tested, ready pull request automatically',
+      'Built UI component libraries from scratch, speeding up cross-product development by ~30%',
+      'Code review and mentoring; raised unit test coverage by 25%',
+      'Drive scope planning, requirements refinement, task decomposition and workload estimation',
     ],
     tech: [
       'React',
-      'React Query',
       'TypeScript',
+      'Node.js',
+      'NestJS',
+      'MongoDB',
+      'React Query',
       'Material UI',
       'CSS-in-JS',
-      'Webpack',
+      'Rspack',
+      'Module Federation',
+      'Yarn Workspaces',
       'Jest',
+      'RTL',
+      'Playwright',
+      'GitHub Actions',
+      'Docker',
+      'Claude Code',
+      'MCP',
     ],
   },
   {
     id: 'epam-lead-1',
     company: 'EPAM Systems',
-    role: 'Key Frontend Developer & Team Lead',
+    role: 'Frontend Team Lead / Key Developer',
     period: 'Jan 2023 – Apr 2023',
     location: 'Remote',
     description:
-      'Stepped into leadership. Defined project scope, delegated missions, and implemented critical features including i18n localization and Vite migration.',
+      'Stepped into leadership. Led frontend team on task delegation, sprint prioritization and estimation — consistently hitting 95%+ sprint delivery rates.',
     achievements: [
-      'Frontend team lead responsibilities',
-      'Project scope definition, planning & prioritization',
-      'Implemented localization (i18n)',
-      'Migrated build system to Vite & testing to Vitest',
-      'Established import aliases architecture',
-      'Built common components library',
-      'Code review & mentoring',
+      'Led frontend team on task delegation, sprint prioritization and estimation: 95%+ delivery rate',
+      'Modernized build/test infrastructure with Vite + Vitest, cutting build times by 50%+',
+      'Developed a shared UI component library with strict coding standards',
+      'Code review & mentoring across the team',
     ],
     tech: [
       'React',
-      'Redux',
       'Redux Toolkit',
       'React Query',
       'TypeScript',
@@ -206,6 +240,7 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
       'SCSS',
       'Vite',
       'Vitest',
+      'RTL',
     ],
   },
   {
@@ -315,6 +350,7 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
 ] as const;
 
 export const CLIENTS = [
+  { id: 'unity', name: 'Unity Technologies', url: 'https://cloud.unity.com' },
   { id: 'icims', name: 'iCIMS', url: 'https://www.icims.com' },
   { id: 'jollytech', name: 'JollyTech', url: 'https://www.jollytech.com' },
   { id: 'pepsico', name: 'PepsiCo', url: 'https://www.pepsicojobs.com/main/' },
@@ -456,11 +492,62 @@ export const PORTFOLIO_ITEMS = [
 
 export const CERTIFICATIONS = [
   {
+    id: 'claude-developer',
+    name: 'Claude Certified Developer',
+    issuer: 'Anthropic',
+  },
+  {
+    id: 'claude-associate',
+    name: 'Claude Certified Associate',
+    issuer: 'Anthropic',
+  },
+  {
+    id: 'claude-architect',
+    name: 'Claude Certified Architect',
+    issuer: 'Anthropic',
+  },
+  {
+    id: 'ai-fluency',
+    name: 'AI Fluency: Framework & Foundations',
+    issuer: 'Anthropic',
+  },
+  { id: 'claude-101', name: 'Claude 101', issuer: 'Anthropic' },
+  {
+    id: 'claude-code-action',
+    name: 'Claude Code in Action',
+    issuer: 'Anthropic',
+  },
+  {
+    id: 'agent-skills',
+    name: 'Introduction to Agent Skills',
+    issuer: 'Anthropic',
+  },
+  {
+    id: 'intro-mcp',
+    name: 'Introduction to Model Context Protocol',
+    issuer: 'Anthropic',
+  },
+  {
+    id: 'intro-subagents',
+    name: 'Introduction to Subagents',
+    issuer: 'Anthropic',
+  },
+  {
+    id: 'mcp-advanced',
+    name: 'MCP: Advanced Topics',
+    issuer: 'Anthropic',
+  },
+  {
+    id: 'aws-practitioner',
+    name: 'AWS Cloud Practitioner Essentials',
+    issuer: 'AWS',
+  },
+  { id: 'aws-essentials', name: 'AWS Essentials', issuer: 'A Cloud Guru' },
+  {
     id: 'hubspot',
     name: 'Certified HubSpot CMS Developer',
     issuer: 'HubSpot',
   },
-  { id: 'aws', name: 'AWS Essentials', issuer: 'A Cloud Guru' },
   {
     id: 'cs-essentials',
     name: 'ContentStack: Essentials',
@@ -480,18 +567,6 @@ export const CERTIFICATIONS = [
     id: 'cs-workflow',
     name: 'ContentStack Workflow Foundations',
     issuer: 'ContentStack',
-  },
-  { id: 'mambu-orient', name: 'Mambu Orientation', issuer: 'Mambu' },
-  { id: 'mambu-sales', name: 'Mambu Sales I', issuer: 'Mambu' },
-  {
-    id: 'mambu-sc1',
-    name: 'Mambu Solution Consultant I',
-    issuer: 'Mambu',
-  },
-  {
-    id: 'mambu-sc2',
-    name: 'Mambu Solution Consultant II',
-    issuer: 'Mambu',
   },
 ] as const;
 
@@ -536,7 +611,7 @@ export const SOFT_SKILLS = [
 ] as const;
 
 export const LANGUAGES = [
-  { id: 'english', name: 'English', level: 'Upper-Intermediate (B2 CEFR)' },
+  { id: 'english', name: 'English', level: 'Advanced (C1 CEFR)' },
   { id: 'ukrainian', name: 'Ukrainian', level: 'Native' },
   { id: 'russian', name: 'Russian', level: 'Native' },
 ] as const;
@@ -588,7 +663,7 @@ export const SW_QUOTES = [
 ] as const;
 
 export const SECTION_TITLES = {
-  hero: { title: 'A New Developer', subtitle: 'Episode VII' },
+  hero: { title: 'A New Stack Rises', subtitle: 'Fullstack Episode' },
   about: { title: 'The Force Awakens', subtitle: 'About Me' },
   skills: { title: 'The Arsenal', subtitle: 'Technical Skills' },
   experience: { title: 'Mission Logs', subtitle: 'Work Experience' },

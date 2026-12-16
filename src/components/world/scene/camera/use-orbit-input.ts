@@ -86,6 +86,7 @@ export const useOrbitInput = (
         pan.lastY = e.clientY;
         pan.pointerId = e.pointerId;
         capture(e.pointerId);
+        element.style.cursor = 'move';
       } else if (pointers.size === 2) {
         endDrag();
         const mid = getMid();
@@ -94,6 +95,7 @@ export const useOrbitInput = (
         capture(e.pointerId);
       } else {
         startDrag(e.pointerId, e.clientX);
+        element.style.cursor = 'grab';
       }
 
       wake(500);
@@ -127,13 +129,13 @@ export const useOrbitInput = (
       const drag = cameraInput.drag;
 
       if (drag.active && e.pointerId === drag.pointerId) {
+        const dx = e.clientX - drag.lastX;
+        drag.travel += Math.abs(dx);
         drag.lastX = e.clientX;
-        drag.travel += Math.abs(e.clientX - drag.lastX);
 
         if (drag.travel > DRAG_START_PX) {
           capture(e.pointerId);
           element.style.cursor = 'grabbing';
-          const dx = e.clientX - drag.lastX;
           drag.deltaAz -= (dx / Math.max(element.clientWidth, 1)) * ORBIT_SPEED;
         }
       }
