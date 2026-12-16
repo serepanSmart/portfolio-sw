@@ -146,7 +146,9 @@ export const Contact = (): React.JSX.Element => {
       nextErrors[id] = validateField(id, isFormInput(el) ? el.value : '');
     });
     setErrors(nextErrors);
-    setTouched({ email: true, message: true, name: true });
+    setTouched(
+      Object.fromEntries(FORM_FIELDS.map(({ id }) => [id, true])) as FormTouched
+    );
     if (Object.values(nextErrors).some(Boolean)) {
       return;
     }

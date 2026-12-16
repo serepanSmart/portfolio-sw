@@ -6,17 +6,22 @@ import type { ChatMessage } from '@/models';
 
 import styles from './chat.module.css';
 
-const WELCOME_MESSAGE: ChatMessage = {
-  id: 'welcome',
-  role: 'assistant',
-  content: chatService.isAvailable()
-    ? "Greetings, traveler. I am the Jedi Council's Holocron. Ask me anything about Serhii Vovna — his skills, experience, or missions across the galaxy."
-    : "The holocron's connection to the Force is not yet established. AI features coming soon.",
-};
+const WELCOME_AVAILABLE =
+  "Greetings, traveler. I am the Jedi Council's Holocron. Ask me anything about Serhii Vovna — his skills, experience, or missions across the galaxy.";
+const WELCOME_UNAVAILABLE =
+  "The holocron's connection to the Force is not yet established. AI features coming soon.";
 
 export const Chat = (): React.JSX.Element => {
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([WELCOME_MESSAGE]);
+  const [messages, setMessages] = useState<ChatMessage[]>(() => [
+    {
+      content: chatService.isAvailable()
+        ? WELCOME_AVAILABLE
+        : WELCOME_UNAVAILABLE,
+      id: 'welcome',
+      role: 'assistant',
+    },
+  ]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);

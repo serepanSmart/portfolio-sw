@@ -1,3 +1,5 @@
+import { useCallback } from 'react';
+
 import { useTheme } from '@/hooks';
 import { wake } from '@/runtime/activity';
 import { goToSection } from '@/runtime/navigation';
@@ -7,6 +9,10 @@ import { getDistrict } from '../config/districts';
 
 import styles from '../world-pane.module.css';
 
+const handleGoHome = (): void => {
+  goToSection('hero');
+};
+
 export const Toolbar = (): React.JSX.Element => {
   const lightsOn = useWorldStore((s) => s.lightsOn);
   const toggleLights = useWorldStore((s) => s.toggleLights);
@@ -15,14 +21,17 @@ export const Toolbar = (): React.JSX.Element => {
   const { isDark } = useTheme();
   const current = getDistrict(activeSection);
 
+  const handleToggleLights = useCallback((): void => {
+    toggleLights();
+    wake(2000);
+  }, [toggleLights]);
+
   return (
     <div className={styles.toolbar}>
       <button
         type="button"
         className={styles.chip}
-        onClick={() => {
-          goToSection('hero');
-        }}
+        onClick={handleGoHome}
         aria-label="Mos Eisley Spaceport, Tatooine. Show the whole port"
       >
         <span className={styles.chipKey}>TATOOINE</span>
@@ -36,10 +45,7 @@ export const Toolbar = (): React.JSX.Element => {
           type="button"
           className={`${styles.chip} ${lightsOn ? styles.chipOn : ''}`}
           aria-pressed={lightsOn}
-          onClick={() => {
-            toggleLights();
-            wake(2000);
-          }}
+          onClick={handleToggleLights}
         >
           <span aria-hidden="true">✦</span>
           <span>{lightsOn ? 'Lights on' : 'Light up the port'}</span>

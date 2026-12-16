@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import { Canvas } from '@react-three/fiber';
+import { useThree } from '@react-three/fiber';
 
 import { useLayoutStore, useWorldStore } from '@/stores';
 
@@ -35,10 +36,34 @@ const Ready = (): null => {
   return null;
 };
 
+interface ContextGuardProps {
+  onContextLost: () => void;
+}
+
+const ContextGuard = ({ onContextLost }: ContextGuardProps): null => {
+  const { gl } = useThree();
+  useEffect(() => {
+    const handle = (event: Event): void => {
+      event.preventDefault();
+      onContextLost();
+    };
+    gl.domElement.addEventListener('webglcontextlost', handle);
+    return (): void => {
+      gl.domElement.removeEventListener('webglcontextlost', handle);
+    };
+  }, [gl, onContextLost]);
+  return null;
+};
+
 export const WorldCanvas = ({ area }: WorldCanvasProps): React.JSX.Element => {
   const quality = useWorldStore((s) => s.quality);
   const [failed, setFailed] = useState(false);
   const dpr = dprFor(quality, area);
+
+  const handleContextLost = useCallback((): void => {
+    setFailed(true);
+    useLayoutStore.getState().setTextMode(true);
+  }, []);
 
   if (failed) {
     return <div aria-hidden="true" />;
@@ -57,14 +82,8 @@ export const WorldCanvas = ({ area }: WorldCanvasProps): React.JSX.Element => {
         stencil: false,
       }}
       shadows={quality === 'high' ? 'percentage' : false}
-      onCreated={({ gl }) => {
-        gl.domElement.addEventListener('webglcontextlost', (event) => {
-          event.preventDefault();
-          setFailed(true);
-          useLayoutStore.getState().setTextMode(true);
-        });
-      }}
     >
+      <ContextGuard onContextLost={handleContextLost} />
       <FrameDriver />
       <QualityGovernor />
       <Environment />

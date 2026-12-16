@@ -6,13 +6,27 @@ import { requestViewReset, ZOOM_STEP, zoomBy } from '../core/camera-input';
 
 import styles from '../world-pane.module.css';
 
+const handleZoomIn = (): void => {
+  zoomBy(1 / ZOOM_STEP);
+  wake(1200);
+};
+
+const handleZoomOut = (): void => {
+  zoomBy(ZOOM_STEP);
+  wake(1200);
+};
+
+const handleReset = (): void => {
+  requestViewReset();
+  wake(1500);
+};
+
+const handleGoHome = (): void => {
+  goToSection('hero');
+};
+
 export const ZoomControls = (): React.JSX.Element => {
   const activeSection = useSectionStore((s) => s.activeSection);
-
-  const zoom = (factor: number): void => {
-    zoomBy(factor);
-    wake(1200);
-  };
 
   return (
     <div className={styles.zoom} role="group" aria-label="Camera controls">
@@ -20,9 +34,7 @@ export const ZoomControls = (): React.JSX.Element => {
         type="button"
         className={styles.zoomBtn}
         aria-label="Zoom in"
-        onClick={() => {
-          zoom(1 / ZOOM_STEP);
-        }}
+        onClick={handleZoomIn}
       >
         +
       </button>
@@ -30,19 +42,14 @@ export const ZoomControls = (): React.JSX.Element => {
         type="button"
         className={styles.zoomBtn}
         aria-label="Zoom out"
-        onClick={() => {
-          zoom(ZOOM_STEP);
-        }}
+        onClick={handleZoomOut}
       >
         −
       </button>
       <button
         type="button"
         className={`${styles.zoomBtn} ${styles.zoomWide}`}
-        onClick={() => {
-          requestViewReset();
-          wake(1500);
-        }}
+        onClick={handleReset}
       >
         Reset view
       </button>
@@ -50,9 +57,7 @@ export const ZoomControls = (): React.JSX.Element => {
         <button
           type="button"
           className={`${styles.zoomBtn} ${styles.zoomWide}`}
-          onClick={() => {
-            goToSection('hero');
-          }}
+          onClick={handleGoHome}
         >
           Whole port
         </button>

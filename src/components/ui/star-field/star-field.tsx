@@ -159,4 +159,4 @@ const HyperspaceCanvas = (): React.JSX.Element => {
   );
 };
 
-export const StarField = (): React.JSX.Element => <HyperspaceCanvas />;
+export { HyperspaceCanvas as StarField };

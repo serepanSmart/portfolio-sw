@@ -1,5 +1,7 @@
 import type { Quality } from '@/models';
 
+import { isCoarsePointer } from '@/utils/motion';
+
 const DPR_CAP: Record<Quality, number> = { high: 2, low: 1, mid: 1.5 };
 const DPR_CAP_TOUCH: Record<Quality, number> = { high: 1.5, low: 1, mid: 1.25 };
 const PIXEL_BUDGET: Record<Quality, number> = { high: 2.2, low: 1, mid: 1.5 };
@@ -12,7 +14,7 @@ const DPR_FLOOR: Record<Quality, number> = { high: 1, low: 0.7, mid: 0.85 };
 
 export const dprFor = (quality: Quality, area: number): number => {
   const device = window.devicePixelRatio || 1;
-  const touch = window.matchMedia('(pointer: coarse)').matches;
+  const touch = isCoarsePointer();
   const cap = touch ? DPR_CAP_TOUCH[quality] : DPR_CAP[quality];
   const budget =
     1e6 * (touch ? PIXEL_BUDGET_TOUCH[quality] : PIXEL_BUDGET[quality]);

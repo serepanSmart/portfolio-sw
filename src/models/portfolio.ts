@@ -1,3 +1,5 @@
+import type { SectionId } from './ids';
+
 export type PersonalInfo = {
   readonly avatar: string;
   readonly description: string;
@@ -114,6 +116,4 @@ export type SectionTitle = {
   readonly title: string;
 };
 
-export type SectionTitles = {
-  readonly [key: string]: SectionTitle;
-};
+export type SectionTitles = Readonly<Record<SectionId, SectionTitle>>;

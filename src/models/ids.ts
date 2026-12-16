@@ -1,17 +1,24 @@
-import type {
-  NAV_ITEMS,
-  PORTFOLIO_FILTERS,
-  SECTION_LABELS,
-  SKILL_CATEGORIES,
-  SOCIAL_LINKS,
-} from '@/data';
+export type SectionId =
+  | 'about'
+  | 'certifications'
+  | 'clients'
+  | 'contact'
+  | 'experience'
+  | 'hero'
+  | 'portfolio'
+  | 'skills';
 
-export type NavItemId = (typeof NAV_ITEMS)[number]['id'];
+export type NavItemId = Exclude<SectionId, 'certifications'>;
 
-export type SectionId = keyof typeof SECTION_LABELS;
+export type SocialIconId = 'facebook' | 'github' | 'linkedin' | 'telegram';
 
-export type SocialIconId = (typeof SOCIAL_LINKS)[number]['icon'];
+export type SkillCategoryId =
+  | 'ai'
+  | 'backend'
+  | 'core'
+  | 'principles'
+  | 'styling'
+  | 'testing'
+  | 'tools';
 
-export type SkillCategoryId = (typeof SKILL_CATEGORIES)[number]['id'];
-
-export type PortfolioFilterId = (typeof PORTFOLIO_FILTERS)[number]['id'];
+export type PortfolioFilterId = 'all' | 'mobile' | 'mpa' | 'spa';

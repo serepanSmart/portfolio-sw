@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useMemo } from 'react';
 
 import { Chat } from '@/components/features/chat/chat';
 import { Footer } from '@/components/features/footer/footer';
@@ -76,10 +76,14 @@ export const App = (): React.JSX.Element => {
     document.documentElement.dataset.world = textMode ? 'off' : 'on';
   }, [textMode]);
 
-  const style = cssVars({
-    '--world-height-mobile': `${String(worldHeight)}svh`,
-    '--world-width': `${String(worldWidth)}vw`,
-  });
+  const style = useMemo(
+    () =>
+      cssVars({
+        '--world-height-mobile': `${String(worldHeight)}svh`,
+        '--world-width': `${String(worldWidth)}vw`,
+      }),
+    [worldHeight, worldWidth]
+  );
 
   return (
     <div

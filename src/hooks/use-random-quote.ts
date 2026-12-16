@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import { SW_QUOTES } from '@/data';
 import type { SWQuote } from '@/models';
@@ -29,14 +29,9 @@ export function useRandomQuote(): UseRandomQuoteReturn {
     Math.floor(Math.random() * SW_QUOTES.length)
   );
 
-  const nextQuote = (): void => {
+  const nextQuote = useCallback((): void => {
     setIndex((prev) => getRandomIndex(prev));
-  };
+  }, []);
 
-  const quote = SW_QUOTES[index];
-
-  return {
-    quote: { author: quote.author, text: quote.text },
-    nextQuote,
-  };
+  return { nextQuote, quote: SW_QUOTES[index] };
 }

@@ -1,15 +1,16 @@
 import { useIntersectionObserver } from '@/hooks';
 import { SECTION_TITLES } from '@/data';
+import type { SectionId } from '@/models';
 import styles from './section.module.css';
 
 // "The Force will be with you. Always."
 
 interface SectionProps {
-  id: string;
+  id: SectionId;
   children: React.ReactNode;
   className?: string;
-  showTitle?: boolean;
   fullWidth?: boolean;
+  showTitle?: boolean;
 }
 
 export const Section = ({
@@ -24,7 +25,7 @@ export const Section = ({
     triggerOnce: true,
   });
 
-  const titleData = SECTION_TITLES[id as keyof typeof SECTION_TITLES];
+  const titleData = SECTION_TITLES[id];
 
   return (
     <section

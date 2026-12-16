@@ -12,6 +12,11 @@ import styles from './header.module.css';
 
 // "I have the high ground." — Obi-Wan Kenobi
 
+const LOGO_INITIALS = PERSONAL_INFO.name
+  .split(' ')
+  .map((n) => n[0] ?? '')
+  .join('');
+
 const LightsaberIcon = (): React.JSX.Element => (
   <svg
     className={styles.themeIconSvg}
@@ -125,13 +130,7 @@ export const Header = (): React.JSX.Element => {
     <header className={styles.header}>
       <nav className={styles.nav}>
         <a href="#hero" className={styles.logo} aria-label="Home">
-          <span className={styles.logoText}>
-            {PERSONAL_INFO.name
-              .toLowerCase()
-              .split(' ')
-              .map((n) => n[0] ?? '')
-              .join('')}
-          </span>
+          <span className={styles.logoText}>{LOGO_INITIALS}</span>
         </a>
 
         <ul className={styles.navList}>
